@@ -19,10 +19,7 @@ impl Solution for Day {
         let mut current = 0;
         let mut total = 0;
         for &target in input {
-            let mut distance = (target - current).rem_euclid(6);
-            if distance == 0 {
-                distance = 6;
-            }
+            let distance = (target - current - 1).rem_euclid(6) + 1; // if target == current, distance = 6; else normal
             total += distance;
             current = target;
         }
