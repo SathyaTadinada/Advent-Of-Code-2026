@@ -19,7 +19,10 @@ pub fn new_day(day: Option<u8>) {
     if days.contains(&day) {
         println!("{path} already exists.");
     } else {
-        let page = fetch(&day.to_string(), None).unwrap_or_default();
+        let Some(page) = fetch(&day.to_string(), None) else {
+            println!("Couldn't load day {day}. It might not be out yet.");
+            return;
+        };
         let title = between(&page, &format!("--- Day {day}: "), " ---").unwrap_or_default();
         let example = between(&page, "<pre><code>", "</code></pre>").unwrap_or_default();
 
