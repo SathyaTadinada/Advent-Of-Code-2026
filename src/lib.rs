@@ -2,6 +2,8 @@ pub mod solutions;
 
 use std::fmt::Display;
 
+pub type Runner = fn(u8, &str, Option<u8>);
+
 pub trait Solution {
     const TITLE: &str;
 

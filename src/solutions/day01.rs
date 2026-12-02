@@ -1,4 +1,8 @@
-use std::fmt::Display;
+use std::{
+    cmp::Reverse,
+    collections::{BinaryHeap, HashMap},
+    fmt::Display,
+};
 
 use crate::Solution;
 
@@ -7,18 +11,27 @@ pub struct Day;
 impl Solution for Day {
     const TITLE: &str = "Dusty Shed";
 
-    type Input = String;
+    type Input = HashMap<u32, u32>;
 
     fn parse(data: &str) -> Self::Input {
-        data.to_string()
+        let mut map: HashMap<u32, u32> = HashMap::new();
+        for num in data.lines().map(|n| n.parse().unwrap()) {
+            *map.entry(num).or_insert(0) += 1;
+        }
+        map
     }
 
     fn part_1(input: &Self::Input) -> impl Display {
-        0
+        let mut heap: BinaryHeap<(u32, u32)> = input.iter().map(|(&a, &b)| (b, a)).collect();
+        heap.pop().unwrap_or((0, 0)).1
+            * heap.pop().unwrap_or((0, 0)).1
+            * heap.pop().unwrap_or((0, 0)).1
     }
 
     fn part_2(input: &Self::Input) -> impl Display {
-        0
+        let mut heap: BinaryHeap<Reverse<(u32, u32)>> =
+            input.iter().map(|(&a, &b)| Reverse((b, a))).collect();
+        heap.pop().unwrap().0.1 * heap.pop().unwrap().0.1 * heap.pop().unwrap().0.1
     }
 }
 
@@ -52,11 +65,11 @@ mod tests {
 
     #[test]
     fn part_1() {
-        assert_eq!(crate::part_1::<Day>(EXAMPLE), "0");
+        assert_eq!(crate::part_1::<Day>(EXAMPLE), "186276");
     }
 
     #[test]
     fn part_2() {
-        assert_eq!(crate::part_2::<Day>(EXAMPLE), "0");
+        assert_eq!(crate::part_2::<Day>(EXAMPLE), "193050");
     }
 }

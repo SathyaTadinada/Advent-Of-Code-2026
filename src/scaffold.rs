@@ -87,7 +87,7 @@ fn registry(days: &[u8]) -> String {
     for day in days {
         out += &format!("pub mod day{day:02};\n");
     }
-    out += "\nuse crate::run;\n\npub const DAYS: &[(u8, fn(u8, &str, Option<u8>))] = &[\n";
+    out += "\nuse crate::{Runner, run};\n\npub const DAYS: &[(u8, Runner)] = &[\n";
     for day in days {
         out += &format!("    ({day}, run::<day{day:02}::Day>),\n");
     }
