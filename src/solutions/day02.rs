@@ -38,7 +38,7 @@ impl Solution for Day {
         let mut current = 0;
         let mut total = 0;
 
-        for _i in 0..input.len() {
+        for _ in input {
             for d in (1..=6).rev() {
                 let target = (current + d) % 6;
                 if counts[target] > 0 {
