@@ -44,7 +44,8 @@ pub fn new_day(day: Option<u8>) {
 
     match env::var("AOC_SESSION") {
         Ok(session) => {
-            let data = fetch(&format!("{day}/input"), Some(&session)).expect("Couldn't download input.");
+            let data =
+                fetch(&format!("{day}/input"), Some(&session)).expect("Couldn't download input.");
             fs::create_dir_all("inputs").unwrap();
             fs::write(&input, data).unwrap();
             println!("Downloaded {input}.");
