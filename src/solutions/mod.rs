@@ -5,6 +5,7 @@ pub mod day04;
 pub mod day05;
 pub mod day06;
 pub mod day07;
+pub mod day08;
 
 use crate::{Runner, run};
 
@@ -16,4 +17,5 @@ pub const DAYS: &[(u8, Runner)] = &[
     (5, run::<day05::Day>),
     (6, run::<day06::Day>),
     (7, run::<day07::Day>),
+    (8, run::<day08::Day>),
 ];
