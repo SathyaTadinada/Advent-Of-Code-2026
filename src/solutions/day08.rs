@@ -42,12 +42,9 @@ fn password(seed: &[u8], first: usize, length: usize) -> String {
 
 fn letter_at(seed: &[u8], mut index: usize) -> u8 {
     while index >= seed.len() {
-        let mut step_start = seed.len();
-        let mut step = 1;
-        while step_start + step <= index {
-            step_start += step;
-            step += 1;
-        }
+        let past_seed = index - seed.len();
+        let step = ((8 * past_seed + 1).isqrt() - 1) / 2 + 1; // gauss sum, n(n+1)/2 (thanks brayden)
+        let step_start = seed.len() + step * (step - 1) / 2;
         let offset = index - step_start;
         let copy_start = step - 1;
         let copy_end = copy_start + step - 1;
